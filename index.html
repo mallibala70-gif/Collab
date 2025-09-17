@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Dashboard</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .task-list {
+            margin-top: 20px;
+        }
+
+        .task-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .task-list li {
+            background-color: #fff;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-list li button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .task-list li button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Input Section */
+        .input-task {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .input-task input {
+            padding: 10px;
+            width: 80%;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .input-task button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 15%;
+        }
+
+        .input-task button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Task Manager Dashboard</h1>
+    </header>
+
+    <div class="container">
+        <div class="input-task">
+            <input type="text" id="taskInput" placeholder="Enter a new task">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <div class="task-list">
+            <ul id="taskList"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Add Task Function
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task.");
+                return;
+            }
+
+            const taskList = document.getElementById('taskList');
+
+            // Create a new list item
+            const li = document.createElement('li');
+            li.innerHTML = `
+                ${taskText} 
+                <button onclick="deleteTask(this)">Delete</button>
+            `;
+
+            // Append the new task to the list
+            taskList.appendChild(li);
+
+            // Clear input field after adding task
+            taskInput.value = '';
+        }
+
+        // Delete Task Function
+        function deleteTask(button) {
+            const taskList = document.getElementById('taskList');
+            taskList.removeChild(button.parentElement);
+        }
+    </script>
+
+</body>
+
+</html>
